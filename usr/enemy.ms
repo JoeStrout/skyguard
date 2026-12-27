@@ -179,6 +179,7 @@ spawn = function(typeNum)
 	noob.wx = mathUtil.randRange(-760, 760)
 	noob.wy = mathUtil.randRange(-490, 490)
 	noob.wz = renderer.maxDist
+	noob.x = -1000
 	disp.sprites.insert 1, noob
 	Enemy.Instances.push noob
 	Enemy.InvaderCount += 1

@@ -12,7 +12,7 @@ SOURCEFOLDER=usr
 if [ ! -d "MiniMicro" ]; then
     echo "MiniMicro folder not found. Downloading..."
     curl -L -o minimicro-webgl.zip https://miniscript.org/files/minimicro-webgl.zip
-    unzip minimicro-webgl.zip -d MiniMicro
+    unzip minimicro-webgl.zip
     rm minimicro-webgl.zip
 fi
 
