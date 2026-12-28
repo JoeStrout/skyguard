@@ -1,6 +1,8 @@
 clear
 import "mathUtil"
 import "events"
+import "importUtil"
+ensureImport "gameInput"
 
 gfx.drawImage file.loadImage("/usr/pics/titleScreen.png")
 
@@ -98,6 +100,14 @@ playBtn.localBounds.width = playBtn.image.width
 playBtn.localBounds.height = playBtn.image.height
 playBtn.x = 411 + playBtn.image.width/2
 playBtn.y = 70
+
+playBtn.update = function
+	if gameInput.fire then
+		self.onClick
+		wait 0.3
+		self.onDragEnd
+	end if
+end function
 
 playBtn.onClick = function
 	self.image = self.images[1]
