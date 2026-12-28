@@ -55,6 +55,15 @@ levelSelectRings[1].y = 640 - 151 - 211/2
 levelSelectRings[2].x = 730 + 211/2
 levelSelectRings[2].y = 640 - 412 - 211/2
 
+selectNextRing = function(delta=1)
+	for curIdx in levelSelectRings.indexes
+		if levelSelectRings[curIdx].selected then break
+	end for
+	nextIdx = (curIdx + levelSelectRings.len + delta) % levelSelectRings.len
+	for i in levelSelectRings.indexes
+		levelSelectRings[i].select i == nextIdx
+	end for
+end function
 
 Checkbox = new events.EventSprite
 Checkbox.image = file.loadImage("/usr/pics/checkboxX.png")
@@ -101,11 +110,22 @@ playBtn.localBounds.height = playBtn.image.height
 playBtn.x = 411 + playBtn.image.width/2
 playBtn.y = 70
 
+horzNeutral = abs(gameInput.flightHorz) < 0.5
+
 playBtn.update = function
 	if gameInput.fire then
 		self.onClick
 		wait 0.3
 		self.onDragEnd
+	end if
+	if gameInput.flightHorz > 0.5 then
+		if horzNeutral then selectNextRing 1
+		outer.horzNeutral = false
+	else if gameInput.flightHorz < -0.5 then
+		if horzNeutral then selectNextRing -1
+		outer.horzNeutral = false
+	else
+		outer.horzNeutral = true
 	end if
 end function
 
